@@ -1,0 +1,17 @@
+# --- Python ---
+__pycache__/
+*.py[cod]
+*$py.class
+
+# --- Virtual Environments ---
+venv/
+env/
+.venv/
+
+# --- IDE Settings (Optional) ---
+.vscode/
+.idea/
+target
+
+# --- Environment Variables (Sensitive Data) ---
+.env
