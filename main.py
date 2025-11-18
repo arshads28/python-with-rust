@@ -4,7 +4,7 @@ import time
 import math
 import fastmath   #  PyO3 Rust module
 
-data = np.arange(90_000_000, dtype=np.float64)
+data = np.arange(50_000_000, dtype=np.float64)
 
 def standard_loop(array):
     result = 0.0
@@ -26,10 +26,10 @@ def run_benchmark():
 
     print("\n--- SPEED CHECK (10 Million) ---")
 
-    # # 1. Python loop
-    # start = time.time()
-    # res0 = standard_loop(data[:1000000])
-    # print("Python loop:", res0, "time:", time.time() - start)
+    # 1. Python loop
+    start = time.time()
+    res0 = standard_loop(data)
+    print("Python loop:", res0, "time:", time.time() - start)
 
     print("\n")
 
@@ -41,17 +41,19 @@ def run_benchmark():
 
     print("\n")
 
-    # # 3. NumPy
-    # start = time.time()
-    # res2 = standard_numpy(data)
-    # print("NumPy    : ", res2, "time:", time.time() - start)
+    # 3. NumPy
+    start = time.time()
+    res2 = standard_numpy(data)
+    print("NumPy    : ", res2, "time:", time.time() - start)
 
-    # print("\n")
+    print("\n")
 
     # 4. Rust (PyO3)
     start = time.time()
     res3 = fastmath.rust_loop(data)
     print("Rust (PyO3):", res3, "time:", time.time() - start)
+
+    print("\n")
 
 if __name__ == "__main__":
     run_benchmark()
