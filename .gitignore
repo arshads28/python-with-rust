@@ -11,7 +11,7 @@ env/
 # --- IDE Settings (Optional) ---
 .vscode/
 .idea/
-target
+target/
 
 # --- Environment Variables (Sensitive Data) ---
 .env
